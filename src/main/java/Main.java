@@ -2,6 +2,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -12,23 +13,29 @@ public class Main {
 
         WebDriver driver = new ChromeDriver();
 
-        driver.get("https://www.google.ru/");
+        driver.get("https://demoqa.com/links");
+//        test case1 findElementByText:
+//        WebElement inputpartialLinkText = driver.findElement(By.partialLinkText("HomeeKcnN"));
+//        inputpartialLinkText.click();
 
-//        WebElement input = driver.findElement(By.xpath("//*[@id=\"APjFqb\"]"));
-//        WebElement input = driver.findElement(By.cssSelector());
-//        WebElement inputClassName = driver.findElement(By.className("sbct PZPZlf"));
-//        WebElement inputId = driver.findElement(By.id("gb"));
-        WebElement inputpartialLinkText = driver.findElement(By.partialLinkText("English"));
-//        WebElement inputs = driver.findElements();
-//        input.click();
-//        inputClassName.click();
-//        inputId.click();
-        inputpartialLinkText.click();
+//        test case2 findElementByID:
+//        WebElement inputByID = driver.findElement(By.id("item-0"));
+//        inputByID.click();
 
+//        test case3 findElementByXpath:
+//        WebElement inputByXpath = driver.findElement(By.xpath("//*[@id=\"item-3\"]/span"));
+//        inputByXpath.click();
+
+//        test case4 Implicit waits
 //        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-//        WebElement element = (new WebDriverWait(driver, Duration.ofSeconds(10))
-//        .until())
-//        WebElement input = driver.findElement(By.xpath("//*[@id=\"APjFqb\"]"));
+//        test case5 Explicit waits
+//        WebDriverWait wait = new WebDriverWait (driver, Duration.ofSeconds(20));
+//        wait.until(d -> d.findElement(By.partialLinkText("HomeeKcnN")).isDisplayed());
+
+//        test case6 getText
+//        WebElement inputByXpath = driver.findElement(By.xpath("//*[@id=\"item-3\"]/span"));
+//        String textFromMenuByXpath = inputByXpath.getText();
+//        System.out.println(textFromMenuByXpath);
     }
 }
