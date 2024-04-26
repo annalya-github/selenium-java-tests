@@ -1,3 +1,4 @@
+import org.testng.Assert;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
@@ -8,6 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import javax.swing.*;
 import java.time.Duration;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.alertIsPresent;
@@ -17,42 +19,42 @@ public class Main {
 
         WebDriver driver = new ChromeDriver();
 
-//        test case1 findElementByText:
+//test case1 findElementByText:
 //        driver.get("https://demoqa.com/links");
 //        WebElement inputpartialLinkText = driver.findElement(By.partialLinkText("HomeeKcnN"));
 //        inputpartialLinkText.click();
 
-//        test case2 findElementByID:
+//test case2 findElementByID:
 //        driver.get("https://demoqa.com/links");
 //        WebElement inputByID = driver.findElement(By.id("item-0"));
 //        inputByID.click();
 
-//        test case3 findElementByXpath:
+//test case3 findElementByXpath:
 //        driver.get("https://demoqa.com/links");
 //        WebElement inputByXpath = driver.findElement(By.xpath("//*[@id=\"item-3\"]/span"));
 //        inputByXpath.click();
 
-//        test case4 Implicit waits
+//test case4 Implicit waits
 //        driver.get("https://demoqa.com/links");
 //        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-//        test case5 Explicit waits
+//test case5 Explicit waits
 //        driver.get("https://demoqa.com/links");
 //        WebDriverWait wait = new WebDriverWait (driver, Duration.ofSeconds(20));
 //        wait.until(d -> d.findElement(By.partialLinkText("HomeeKcnN")).isDisplayed());
 
-//        test case6 getText
+//test case6 getText
 //        driver.get("https://demoqa.com/links");
 //        WebElement inputByXpath = driver.findElement(By.xpath("//*[@id=\"item-3\"]/span"));
 //        String textFromMenuByXpath = inputByXpath.getText();
 //        System.out.println(textFromMenuByXpath);
 
-//        test case7 sendKeys:
+//test case7 sendKeys:
 //        driver.get("https://www.google.com/");
 //        WebElement rangeSliderElement = driver.findElement(By.className("gLFyf"));
 //        rangeSliderElement.sendKeys("java", Keys.ENTER);
 
-//        test case8 Actions(clear, double-click, ...):
+//test case8 Actions(clear, double-click, ...):
 //        try {
 //            driver.get("https://crossbrowsertesting.github.io/drag-and-drop.html");
 //            Thread.sleep(2000);
@@ -105,6 +107,40 @@ public class Main {
 //        alert.accept();
 //        Thread.sleep(5000);
 
+// test case11 open new tab by window descriptor, and then we can open new link in new opened window or can close a window:
+//        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+//
+//        JavascriptExecutor js = (JavascriptExecutor)driver;
+//
+//        driver.get("https://demoqa.com/links");
+//        String window1 = driver.getWindowHandle();
+//
+//        js.executeScript("window.open()");
+//
+//        Set<String> currentWindows = driver.getWindowHandles();
+//
+//        String window2 = null;
+//
+//        for (String window : currentWindows) {
+//            if(!window.equals(window1)) {
+//                window2 = window;
+//                break;
+//            }
+//        }
+//
+//        driver.switchTo().window(window2);
+//        driver.get("https://demoqa.com");
+//        driver.close();
+//        driver.switchTo().window(window1);
 
+// test case12 input file(Uploading) :
+//        driver.get("https://demoqa.com/upload-download");
+//        WebElement fileInput = driver.findElement(By.id("uploadFile"));
+//        fileInput.sendKeys("/home/anna_liashutina/TestSeleniumAutotestStudy/src/main/res/sampleFile.jpeg");
+
+// test case13 assertEquals and testng :
+//        driver.get("https://demoqa.com");
+//        String title = driver.getTitle();
+//        Assert.assertEquals(title, "DEMOQA");
     }
 }
