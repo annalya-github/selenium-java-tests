@@ -1,3 +1,5 @@
+package investigation;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
@@ -146,7 +148,7 @@ public class Main {
 
 // test case14 login with use Page Object Model :
 //        driver.get("https://demoqa.com/text-box");
-//        LoginPage loginPage = new LoginPage(driver);
+//        investigation.LoginPage loginPage = new investigation.LoginPage(driver);
 //        loginPage.login("testName", "test@mail.com");
 
 // test case 15 : framework TestNG for control groups of test suits or we can use JUnit

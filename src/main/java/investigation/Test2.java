@@ -1,5 +1,6 @@
+package investigation;
+
 import org.testng.Assert;
-import org.testng.IRetryAnalyzer;
 import org.testng.annotations.Test;
 
 public class Test2 {

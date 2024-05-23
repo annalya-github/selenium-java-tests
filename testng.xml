@@ -9,8 +9,8 @@
 <!--        </groups>-->
 <!--<parameter name="db" value="SQL"></parameter>-->
         <classes>
-            <class name="Test1"></class>
-            <class name="Test2"></class>
+            <class name="investigation.Test1"></class>
+            <class name="investigation.Test2"></class>
         </classes>
     </test>
 </suite>
