@@ -1,45 +1,193 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+### README for Automated Testing Project
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
+#### 🚀 **About Me: Anna Lyashutina - QA Automation Engineer**
 
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
-
----
-
-## Edit a file
-
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
-
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+Hi! I'm Anna, a passionate **QA Automation Engineer** with a strong focus on delivering high-quality automated test solutions. With expertise in **Selenium WebDriver**, **TestNG**, **Maven**, and **Allure**, I specialize in automating web applications and creating efficient, maintainable test frameworks. Here's a sneak peek into one of my projects aimed at testing the functionalities of the [demoqa.com](https://demoqa.com/) website.
 
 ---
 
-## Create a file
-
-Next, you’ll add a new file to this repository.
-
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
-
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
+### 🛠 **Skills Highlight**:
+- **Automation Tools**: Selenium WebDriver
+- **Test Frameworks**: TestNG
+- **Reporting**: Allure for detailed reporting and test insights
+- **Build Tools**: Maven for managing dependencies and builds
+- **Version Control**: Git & GitHub for source code management
+- **CI/CD**: Familiar with Jenkins pipelines to integrate test execution in deployment pipelines
+- **Page Object Model (POM)**: Efficiently designing scalable test architecture
+- **Cross-Browser Testing**: Expertise in validating responsiveness and cross-browser compatibility
+- **API Testing**: Integration with tools like Postman and RestAssured
 
 ---
 
-## Clone a repository
+### 📊 **Project Summary: Automation of DemoQA Website**
 
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
+This project focuses on automating critical functionalities of [demoqa.com](https://demoqa.com/). It covers key areas such as navigation, forms, widgets, alerts, and responsiveness testing. The goal is to ensure that the website functions correctly on different devices and browsers while offering a smooth user experience.
 
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
+---
 
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
+### ✅ **Why This Project Stands Out:**
+1. **Real-World Use Case**: Testing a public-facing demo site that covers many typical UI elements (forms, widgets, alerts).
+2. **Efficient Test Framework**: Created with modularity and reusability in mind using **Page Object Model (POM)**.
+3. **Detailed Reporting**: Integrated **Allure** for generating insightful test reports, providing clear visibility into test outcomes and execution flow.
+4. **Cross-Browser & Device Testing**: Ensuring the website is responsive across mobile, tablet, and desktop.
+
+---
+
+### **Project Overview:**
+
+#### **Completed**:
+1. **Basic Navigation Tests**: Automated navigation across key sections of the website (e.g., Forms, Alerts, Widgets).
+2. **Forms Testing**: Validated text input, form submission, and field validation (in progress).
+3. **Allure Integration**: Integrated Allure to capture test results with step-by-step reports, attachments, and logs.
+4. **DriverFactory**: Implemented a factory pattern to manage WebDriver instances efficiently for browser tests.
+
+#### **In Progress**:
+- **Widget Interactions**: Automating tests for dropdowns, calendars, sliders, and progress bars.
+- **Drag and Drop Testing**: Ensuring smooth drag-and-drop functionality.
+- **Modal and Alerts Testing**: Validating the appearance and behavior of popups, modals, and alerts.
+
+---
+
+### 📋 **Current Test Coverage**:
+
+1. **Navigation**:
+    - **Test 1**: Main page opens successfully and contains expected elements.
+        - **Status**: ✅ Completed
+    - **Test 2**: Correct navigation to the "Forms" page.
+        - **Status**: ✅ Completed
+    - **Test 3**: Navigating to "Alerts, Frame & Windows" from the homepage.
+        - **Status**: 🚧 In Progress
+    - **Test 4**: Navigating to "Widgets" from the homepage.
+        - **Status**: 🚧 In Progress
+
+2. **Forms Testing**:
+    - **Test 5**: Input fields ("Full Name", "Email") validation.
+        - **Status**: 🕗 Planned
+    - **Test 6**: Checkbox and radio button selection.
+        - **Status**: 🕗 Planned
+    - **Test 7**: Field validation for email and phone number.
+        - **Status**: 🕗 Planned
+    - **Test 8**: Successful form submission with valid data.
+        - **Status**: 🕗 Planned
+
+3. **Widgets & Interactions** (Planned):
+    - Dropdowns, Date Picker, Slider, Progress Bar, Drag & Drop functionality.
+
+4. **Alerts and Modals** (Planned):
+    - Validate alert boxes, confirm alerts, modal windows, and alerts with timers.
+
+5. **Responsiveness**:
+    - Ensuring the website adapts properly across mobile, tablet, and desktop.
+
+---
+
+### 🌟 **How I Built This Project:**
+1. **Page Object Model**: To separate the logic of web pages from the tests and keep the project maintainable and scalable.
+2. **Selenium WebDriver**: For automating browser interactions.
+3. **TestNG**: For test execution, assertions, and parallel test runs.
+4. **Allure**: For beautiful, detailed test reports with step-by-step execution details.
+5. **Maven**: For managing dependencies and running tests efficiently.
+6. **Git**: Version control to keep the project organized and track progress.
+
+---
+
+### 🚀 **How to Run the Project**:
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://annlyashutina@bitbucket.org/annlyashutina/selenium-autotests.git
+   ```
+
+2. **Navigate to the project folder**:
+   ```bash
+   cd selenium-autotests
+   ```
+
+3. **Install dependencies**:
+   ```bash
+   mvn clean install
+   ```
+
+4. **Run tests**:
+   ```bash
+   mvn test
+   ```
+
+5. **Generate Allure Report**:
+   ```bash
+   mvn allure:serve
+   ```
+
+6. **View Report**: Allure will generate a local server and automatically open the detailed test report in your browser.
+
+---
+
+### 🌱 **Next Steps**:
+- Expand test coverage for interactions and widgets.
+- Refactor test code for better reusability and maintainability.
+- Add cross-browser testing with BrowserStack or Selenium Grid.
+- Integrate the project into a CI pipeline (e.g., Jenkins).
+
+---
+
+### 📋 **Current Tasks and Progress:**
+
+1. **Navigation Tests** (In Progress)
+    - **Test 1**: Validate the main page opens successfully and contains the expected header, text, and list elements.
+        - **Status**: ✅ Completed
+    - **Test 2**: Verify navigation to the "Forms" page from the main page.
+        - **Status**: ✅ Completed
+    - **Test 3**: Verify navigation to the "Alerts, Frame & Windows" page from the main page.
+        - **Status**: 🚧 In Progress
+    - **Test 4**: Verify navigation to the "Widgets" page from the main page.
+        - **Status**: 🚧 In Progress
+
+2. **Forms Testing** (Pending)
+    - **Test 5**: Verify the ability to input text in "Full Name" and "Email" fields on the forms page.
+        - **Status**: 🕗 Planned
+    - **Test 6**: Validate the ability to select gender and hobbies via checkboxes.
+        - **Status**: 🕗 Planned
+    - **Test 7**: Verify validation rules for the "Email" and "Phone Number" fields.
+        - **Status**: 🕗 Planned
+    - **Test 8**: Validate successful form submission and confirmation message.
+        - **Status**: 🕗 Planned
+
+3. **Widget Testing** (Pending)
+    - **Test 9**: Validate the functionality of the dropdown menu and date picker widget.
+        - **Status**: 🕗 Planned
+    - **Test 10**: Verify the functionality of the slider and progress bar.
+        - **Status**: 🕗 Planned
+    - **Test 11**: Test the "Auto Complete" text field functionality.
+        - **Status**: 🕗 Planned
+
+4. **Interactions Testing** (Pending)
+    - **Test 12**: Validate the drag-and-drop functionality.
+        - **Status**: 🕗 Planned
+    - **Test 13**: Test the selectable and sortable lists functionality.
+        - **Status**: 🕗 Planned
+    - **Test 14**: Verify the resizable element functionality.
+        - **Status**: 🕗 Planned
+
+5. **Modal Windows and Alerts Testing** (Pending)
+    - **Test 15**: Validate alert boxes and confirmation popups.
+        - **Status**: 🕗 Planned
+    - **Test 16**: Verify modal window display and functionality.
+        - **Status**: 🕗 Planned
+    - **Test 17**: Test the alert with a timer.
+        - **Status**: 🕗 Planned
+
+6. **Responsiveness Testing** (Pending)
+    - **Test 18**: Check correct display of the main page, "Forms" page, and "Widgets" page on mobile, tablet, and desktop.
+        - **Status**: 🕗 Planned
+
+---
+
+**Contact Me**: If you want to see more examples of my work or discuss this project, feel free to reach out via [LinkedIn](https://www.linkedin.com/in/anna-lyashutina-ba770b237/) or [Bitbucket](https://bitbucket.org/annlyashutina/selenium-autotests/src/master/).
+
+Let’s bring quality automation to the next level together!
+
+---
+
+This `README` will be regularly updated as more features and test cases are automated. Stay tuned!
+
+---

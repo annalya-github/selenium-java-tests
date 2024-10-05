@@ -1,5 +1,6 @@
 package tests.BaseTests;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
@@ -10,6 +11,7 @@ public class BaseTests {
     protected WebDriver driver;
 
     @BeforeMethod
+    @Step("Initializing WebDriver and navigating to the base URL")
     public void setUp() {
         // Инициализация WebDriver
         driver = new ChromeDriver();
@@ -19,6 +21,7 @@ public class BaseTests {
     }
 
     @AfterMethod
+    @Step("Closing browser after test")
     public void tearDown() {
         // Закрытие браузера после каждого теста
         if (driver != null) {

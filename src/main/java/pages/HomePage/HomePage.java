@@ -1,5 +1,6 @@
 package pages.HomePage;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -16,6 +17,7 @@ public class HomePage extends BasePage {
         PageFactory.initElements(driver, this);
     }
 
+    @Step("Check if the App block is visible on the Home Page")
     public boolean isAppBlockOnFirstPageVisible() {
         return isElementVisible(appBlock);
     }
