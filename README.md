@@ -191,3 +191,308 @@ Let’s bring quality automation to the next level together!
 This `README` will be regularly updated as more features and test cases are automated. Stay tuned!
 
 ---
+Финальная версия статьи выглядит хорошо, но есть несколько небольших улучшений, которые можно внести для ясности и точности. Вот исправленная версия с добавленными пояснениями:
+
+---
+
+## 📋 Пост: Как Создать Проект Автоматизированного Тестирования с Нуля
+
+Привет! В этом посте я расскажу, как создать проект для автоматизированного тестирования веб-приложения с нуля. Мы пройдем через все шаги: начиная с планирования тестов, создания структуры проекта, написания автотестов, настройки отчетности, и до завершения тестирования с проверкой на различных устройствах и браузерах.
+
+---
+
+### 🛠 Шаг 1: Определение Целей и Планирование Тестов
+
+Первый шаг в создании проекта автоматизированного тестирования — это определить цель. Например, уменьшение времени на рутинные проверки после релиза с помощью автоматизации смоук-тестов (Smoke Tests). Такие тесты быстро проверяют критически важные функциональности приложения и помогают выявить серьезные проблемы на ранних стадиях.
+
+#### Планирование тестов
+Перед началом разработки тестов нужно составить чеклист, который охватывает ключевые функции приложения. Он должен быть достаточно гибким, чтобы подходить и для других проектов.
+
+Пример чеклиста для тестового проекта:
+
+1. **Навигация:**
+
+- Test 1: Главная страница открывается и содержит необходимые элементы.
+- Test 2: Переход на другие страницы приложения (например, формы, виджеты).
+
+2. **Тестирование форм:**
+
+- Test 3: Проверка полей ввода (например, "Full Name", "Email").
+- Test 4: Выбор опций через dropdown и радиокнопки.
+- Test 5: Проверка валидации полей.
+- Test 6: Успешная отправка формы.
+
+3. **Виджеты и взаимодействие:**
+
+- Test 7: Тестирование dropdown, date picker, ползунков и прогресс-баров.
+
+4. **Модальные окна и уведомления:**
+
+- Test 8: Проверка алертов, всплывающих окон и таймеров.
+
+5. **Отзывчивость интерфейса:**
+
+- Test 9: Проверка отображения на различных устройствах (мобильные, планшеты, десктопы).
+
+Такое планирование позволит точно определить, что будет проверено, и сократит время на тестирование вручную.
+
+---
+
+### 🛠 Шаг 2: Создание Структуры Проекта
+
+После того как вы определили сценарии тестов, необходимо настроить структуру проекта. Мы будем использовать **Selenium** с Java, **Maven** и **TestNG**. Стандартная структура выглядит следующим образом:
+
+```
+src
+ └── main
+      └── java
+           └── pages   // Page Object классы
+ └── test
+      └── java
+           └── tests   // Тесты
+      └── resources    // Файлы конфигурации (allure.properties, testng.xml)
+```
+
+#### Page Object Model (POM)
+
+Мы используем паттерн **Page Object Model (POM)** для организации страниц сайта, что помогает разделить логику работы с элементами страниц и тесты. Этот паттерн делает тесты более поддерживаемыми и повторно используемыми.
+
+---
+
+### 🛠 Шаг 3: Базовые Методы для Page Object
+
+Создадим базовый класс `BasePage`, который будет содержать общие методы, такие как открытие страницы или взаимодействие с элементами:
+
+```java
+package pages.BasePage;
+
+import org.openqa.selenium.WebDriver;
+
+public abstract class BasePage {
+    protected WebDriver driver;
+
+    public BasePage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    public void navigateToBaseUrl() {
+        driver.get("https://yourwebsite.com/");
+    }
+}
+```
+
+Теперь для каждой страницы (например, `HomePage`) создаем отдельные классы с методами для работы с элементами этой страницы.
+
+---
+
+### 🛠 Шаг 4: Написание Первого Теста
+
+Создадим класс для базовых тестов `BaseTests`, который будет отвечать за инициализацию и завершение работы WebDriver.
+
+```java
+package tests.BaseTests;
+
+import io.qameta.allure.Step;
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import pages.BasePage.BasePage;
+
+public class BaseTests {
+    protected WebDriver driver;
+
+    @BeforeMethod
+    @Step("Инициализация WebDriver и переход к базовому URL")
+    public void setUp() {
+        driver = DriverFactory.getInstance().getDriver();
+        BasePage basePage = new BasePage(driver) {};
+        basePage.navigateToBaseUrl();
+    }
+
+    @AfterMethod
+    @Step("Закрытие браузера после теста")
+    public void tearDown() {
+        DriverFactory.getInstance().removeDriver();
+    }
+}
+```
+
+---
+
+### 🛠 Шаг 5: Настройка TestNG
+
+Создадим файл `testng.xml`, который будет управлять запуском тестов.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+    <test name="HomePage Test Suite">
+        <classes>
+            <class name="tests.HomePageTests.HomePageTests"/>
+        </classes>
+    </test>
+</suite>
+```
+
+---
+
+### 🛠 Шаг 6: Настройка Зависимостей в POM
+
+Настроим файл `pom.xml`, чтобы подключить необходимые библиотеки: Selenium, TestNG и Allure.
+
+```xml
+<dependencies>
+    <!-- Зависимость для Selenium -->
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.17.0</version>
+    </dependency>
+
+    <!-- Зависимость для TestNG -->
+    <dependency>
+        <groupId>org.testng</groupId>
+        <artifactId>testng</artifactId>
+        <version>7.7.0</version>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- Зависимость для Allure TestNG -->
+    <dependency>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-testng</artifactId>
+        <version>2.13.0</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+```
+
+---
+
+### 🛠 Шаг 7: Подключение Allure для Отчетов
+
+Настраиваем **Allure** для визуализации результатов тестов.
+
+1. Добавляем зависимости для Allure в `pom.xml`.
+2. Создаем файл `allure.properties` в директории `src/test/resources`:
+
+```properties
+allure.results.directory=target/allure-results
+```
+
+---
+
+### 🛠 Шаг 8: DriverFactory
+
+Используем **DriverFactory** для управления экземплярами WebDriver. Это позволит легко переключаться между браузерами и минимизировать дублирование кода.
+
+```java
+package factory;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class DriverFactory {
+    private static WebDriver driver;
+
+    public static WebDriver getDriver() {
+        if (driver == null) {
+            WebDriverManager.chromedriver().setup();
+            driver = new ChromeDriver();
+            driver.manage().window().maximize();
+        }
+        return driver;
+    }
+
+    public static void removeDriver() {
+        if (driver != null) {
+            driver.quit();
+            driver = null;
+        }
+    }
+}
+```
+
+Теперь тесты будут использовать **DriverFactory** для инициализации WebDriver.
+
+---
+
+### 🛠 Шаг 9: Создание Тестов и Настройка Скриншотов
+
+Добавляем тесты для всех секций из плана. Чтобы фиксировать ошибки, добавляем скриншоты в отчеты Allure:
+
+```java
+import io.qameta.allure.Attachment;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+
+@Attachment(value = "Screenshot", type = "image/png")
+public byte[] saveScreenshot(WebDriver driver) {
+    return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+}
+```
+
+Теперь, при возникновении ошибки, Allure автоматически добавит скриншот в отчет.
+
+---
+
+### 🛠 Шаг 10: Использование Аннотаций для Улучшения Отчетности и Читабельности Тестов
+
+Аннотации помогают структурировать тесты и улучшить отчетность. В нашем проекте используются аннотации от Allure и TestNG.
+
+#### Основные аннотации Allure:
+
+- **@Step**: Для описания каждого шага теста в отчете.
+- **@Attachment**: Для прикрепления файлов (скриншотов, логов) к отчету.
+- **@Severity**: Обозначает важность теста (Critical, Blocker и т.д.).
+- **@Description**: Добавляет описание теста в отчет.
+
+#### Аннотации TestNG:
+
+- **@BeforeMethod** — метод
+
+выполняется перед каждым тестом.
+- **@AfterMethod** — метод выполняется после каждого теста.
+- **@Test** — обозначает метод как тест.
+- **@DataProvider** — позволяет передавать данные в тесты.
+
+Пример использования аннотации **@Step**:
+
+```java
+@Step("Переход на страницу с формами")
+public void navigateToFormsPage() {
+    // Логика перехода на страницу с формами
+}
+```
+
+Пример использования **@Attachment** для скриншотов:
+
+```java
+@Attachment(value = "Screenshot", type = "image/png")
+public byte[] captureScreenshot(WebDriver driver) {
+    return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+}
+```
+
+---
+
+### Финальные Шаги
+
+После настройки проекта:
+
+1. Продолжаем расширять тестовое покрытие.
+2. Добавляем новые сценарии.
+3. Настраиваем CI для интеграции с Jenkins или другим инструментом.
+4. Запускаем тесты на разных браузерах и устройствах.
+
+---
+
+Такой проект позволит вам легко автоматизировать рутинные проверки и сократить время на пострелизное тестирование.
+
+---
