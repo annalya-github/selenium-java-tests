@@ -10,6 +10,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.OutputType;
 import pages.BasePage.BasePage;
+import utils.ScreenshotUtil;
 
 public class HomePage extends BasePage {
 
@@ -26,21 +27,14 @@ public class HomePage extends BasePage {
         try {
             boolean isVisible = isElementVisible(appBlock);
             if (!isVisible) {
-                saveScreenshot(driver); // Сохранение скриншота, если элемент не виден
+                ScreenshotUtil.saveScreenshot(driver); // Сохранение скриншота, если элемент не виден
                 System.out.println("App block is not visible on the page.");
             }
             return isVisible;
         } catch (NoSuchElementException e) {
-            saveScreenshot(driver); // Сохранение скриншота при исключении
+            ScreenshotUtil.saveScreenshot(driver); // Сохранение скриншота при исключении
             System.out.println("App block not found on the Home Page.");
             throw new AssertionError("App block element not found on the Home Page", e);
         }
     }
-
-    @Attachment(value = "Screenshot", type = "image/png")
-    public byte[] saveScreenshot(WebDriver driver) {
-        System.out.println("Saving screenshot...");
-        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-    }
-
 }

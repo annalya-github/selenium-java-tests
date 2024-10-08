@@ -2,11 +2,13 @@ package pages.BasePage;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import utils.ConfigReader;
+import utils.ScreenshotUtil;
 
 import java.time.Duration;
 
@@ -39,6 +41,24 @@ public abstract class BasePage {
         String baseUrl = ConfigReader.getProperty("baseUrl");
         driver.get(baseUrl);
     }
+
+    @Step("Click on menu item and verify redirection to the expected page")
+    public boolean clickAndVerifyRedirection(WebElement menuItem, String expectedUrlPart) {
+        try {
+            menuItem.click();  // Клик по элементу меню
+            boolean isRedirected = driver.getCurrentUrl().contains(expectedUrlPart);  // Проверяем URL
+            if (!isRedirected) {
+                ScreenshotUtil.saveScreenshot(driver);  // Сохраняем скриншот, если не произошло перенаправление
+                System.out.println("Failed to redirect to the " + expectedUrlPart + " page.");
+            }
+            return isRedirected;
+        } catch (NoSuchElementException e) {
+            ScreenshotUtil.saveScreenshot(driver);  // Сохраняем скриншот при исключении
+            System.out.println("Menu item not found.");
+            throw new AssertionError("Menu item not found", e);
+        }
+    }
+
 
     @Step("Get current URL")
     public String getCurrentUrl() {

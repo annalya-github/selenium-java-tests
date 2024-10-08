@@ -1,12 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="All Test Suite">
+
     <listeners>
         <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
     </listeners>
+
     <test name="HomePage Test Suite">
         <classes>
             <class name="tests.HomePageTests.HomePageTests"/>
+        </classes>
+    </test>
+
+    <test name="Elements Page Test Suite">
+        <classes>
+            <class name="tests.ElementsPageTests.ElementsPageTests"/>
+        </classes>
+    </test>
+
+    <test name="Forms Page Test Suite">
+        <classes>
+            <class name="tests.FormsPageTests.FormsPageTests"/>
+        </classes>
+    </test>
+
+    <test name="Alerts Page Test Suite">
+        <classes>
+            <class name="tests.AlertsPageTests.AlertsPageTests"/>
+        </classes>
+    </test>
+
+    <test name="Widgets Page Test Suite">
+        <classes>
+            <class name="tests.WidgetsPageTests.WidgetsPageTests"/>
+        </classes>
+    </test>
+
+    <test name="Interaction Page Test Suite">
+        <classes>
+            <class name="tests.InteractionPageTests.InteractionPageTests"/>
+        </classes>
+    </test>
+
+    <test name="Books Page Test Suite">
+        <classes>
+            <class name="tests.BooksPageTests.BooksPageTests"/>
         </classes>
     </test>
 </suite>

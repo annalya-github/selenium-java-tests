@@ -2,7 +2,7 @@
 
 #### 🚀 **About Me: Anna Lyashutina - QA Automation Engineer**
 
-Hi! I'm Anna, a passionate **QA Automation Engineer** with a strong focus on delivering high-quality automated test solutions. With expertise in **Selenium WebDriver**, **TestNG**, **Maven**, and **Allure**, I specialize in automating web applications and creating efficient, maintainable test frameworks. Here's a sneak peek into one of my projects aimed at testing the functionalities of the [demoqa.com](https://demoqa.com/) website.
+Hi! I'm Anna, a passionate **QA Automation Engineer** with a strong focus on delivering high-quality automated test solutions. With expertise in **Selenium WebDriver(Java)**, **TestNG**, **Maven**, and **Allure**, I specialize in automating web applications and creating efficient, maintainable test frameworks. Here's a sneak peek into one of my projects aimed at testing the functionalities of the [demoqa.com](https://demoqa.com/) website.
 
 ---
 
@@ -48,32 +48,24 @@ This project focuses on automating critical functionalities of [demoqa.com](http
 
 ---
 
-### 📋 **Current Test Coverage**:
+### 📋 **Test Coverage**:
 
 1. **Navigation**:
     - **Test 1**: Main page opens successfully and contains expected elements.
-        - **Status**: ✅ Completed
     - **Test 2**: Correct navigation to the "Forms" page.
-        - **Status**: ✅ Completed
     - **Test 3**: Navigating to "Alerts, Frame & Windows" from the homepage.
-        - **Status**: 🚧 In Progress
     - **Test 4**: Navigating to "Widgets" from the homepage.
-        - **Status**: 🚧 In Progress
 
 2. **Forms Testing**:
     - **Test 5**: Input fields ("Full Name", "Email") validation.
-        - **Status**: 🕗 Planned
     - **Test 6**: Checkbox and radio button selection.
-        - **Status**: 🕗 Planned
     - **Test 7**: Field validation for email and phone number.
-        - **Status**: 🕗 Planned
     - **Test 8**: Successful form submission with valid data.
-        - **Status**: 🕗 Planned
 
-3. **Widgets & Interactions** (Planned):
+3. **Widgets & Interactions** :
     - Dropdowns, Date Picker, Slider, Progress Bar, Drag & Drop functionality.
 
-4. **Alerts and Modals** (Planned):
+4. **Alerts and Modals** :
     - Validate alert boxes, confirm alerts, modal windows, and alerts with timers.
 
 5. **Responsiveness**:
@@ -132,23 +124,27 @@ This project focuses on automating critical functionalities of [demoqa.com](http
 
 ### 📋 **Current Tasks and Progress:**
 
-1. **Navigation Tests** (In Progress)
+1. **Navigation Tests** (Done)
     - **Test 1**: Validate the main page opens successfully and contains the expected header, text, and list elements.
         - **Status**: ✅ Completed
-    - **Test 2**: Verify navigation to the "Forms" page from the main page.
+    - **Test 2**: Verify navigation to the "Elements" page from the main page.
         - **Status**: ✅ Completed
-    - **Test 3**: Verify navigation to the "Alerts, Frame & Windows" page from the main page.
-        - **Status**: 🚧 In Progress
-    - **Test 4**: Verify navigation to the "Widgets" page from the main page.
-        - **Status**: 🚧 In Progress
+    - **Test 3**: Verify navigation to the "Forms" page from the main page.
+        - **Status**: ✅ Completed
+    - **Test 4**: Verify navigation to the "Alerts, Frame & Windows" page from the main page.
+        - **Status**: ✅ Completed
+   - **Test 5**: Verify navigation to the "Interactions" page from the main page.
+      - **Status**: ✅ Completed
+   - **Test 6**: Verify navigation to the "Book Store Application" page from the main page.
+      - **Status**: ✅ Completed
 
-2. **Forms Testing** (Pending)
+2. **Forms Testing** (In Progress)
     - **Test 5**: Verify the ability to input text in "Full Name" and "Email" fields on the forms page.
-        - **Status**: 🕗 Planned
+        - **Status**: 🚧 In Progress
     - **Test 6**: Validate the ability to select gender and hobbies via checkboxes.
-        - **Status**: 🕗 Planned
+        - **Status**: 🚧 In Progress
     - **Test 7**: Verify validation rules for the "Email" and "Phone Number" fields.
-        - **Status**: 🕗 Planned
+        - **Status**: 🚧 In Progress
     - **Test 8**: Validate successful form submission and confirmation message.
         - **Status**: 🕗 Planned
 
