@@ -47,4 +47,10 @@
             <class name="tests.BooksPageTests.BooksPageTests"/>
         </classes>
     </test>
+
+    <test name="TextBox Page Test Suite">
+        <classes>
+            <class name="tests.ElementsPageTests.ElementsSubpagesTests.TextBoxPageTests"/>
+        </classes>
+    </test>
 </suite>
