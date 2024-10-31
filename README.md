@@ -187,9 +187,6 @@ Let’s bring quality automation to the next level together!
 This `README` will be regularly updated as more features and test cases are automated. Stay tuned!
 
 ---
-Финальная версия статьи выглядит хорошо, но есть несколько небольших улучшений, которые можно внести для ясности и точности. Вот исправленная версия с добавленными пояснениями:
-
----
 
 ## 📋 Пост: Как Создать Проект Автоматизированного Тестирования с Нуля
 
