@@ -4,7 +4,7 @@
 
 Hi! I'm Anna, a passionate **[QA Automation Engineer](https://www.linkedin.com/in/anna-lyashutina/)** with a strong focus on delivering high-quality automated test solutions. With expertise in **Selenium WebDriver(Java)**, **TestNG**, **Maven**, and **Allure**, I specialize in automating web applications and creating efficient, maintainable test frameworks. Here's a sneak peek into one of my projects aimed at testing the functionalities of the [demoqa.com](https://demoqa.com/) website.
 
-🌟 **For a deeper dive into my testing approach, check out my step-by-step guide on building automated tests: [Building an Automated Testing Project with Selenium Java - Step by Step Guide on Medium](https://medium.com/@annlyashutina/building-an-automated-testing-project-with-selenium-java-step-by-step-guide-21d967d10f6d).**
+🌟 For a deeper dive into my testing approach, check out my step-by-step guide on building automated tests: [Building an Automated Testing Project with Selenium Java - Step by Step Guide on Medium](https://medium.com/@annlyashutina/building-an-automated-testing-project-with-selenium-java-step-by-step-guide-21d967d10f6d).
 
 ---
 
@@ -147,11 +147,11 @@ This project focuses on automating critical functionalities of [demoqa.com](http
       - The issue with the "Submit" button being obscured by an ad banner was resolved by scrolling to the element before clicking.
           - **Status**: ✅ Completed
     - **Test 6**: Validate the ability to select gender and hobbies via checkboxes.
-        - **Status**: 🚧 In Progress
+        - **Status**: ✅ Completed
     - **Test 7**: Verify validation rules for the "Email" and "Phone Number" fields.
         - **Status**: 🚧 In Progress
     - **Test 8**: Validate successful form submission and confirmation message.
-        - **Status**: 🕗 Planned
+        - **Status**: ✅ Completed
 
 3. **Widget Testing** (Pending)
     - **Test 9**: Validate the functionality of the dropdown menu and date picker widget.

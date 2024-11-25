@@ -53,4 +53,10 @@
             <class name="tests.ElementsPageTests.ElementsSubpagesTests.TextBoxPageTests"/>
         </classes>
     </test>
+
+    <test name="Practice Form Page Tests Suite">
+        <classes>
+            <class name="tests.FormsPageTests.FormsSubpagesTests.PracticeFormPageTests"/>
+        </classes>
+    </test>
 </suite>

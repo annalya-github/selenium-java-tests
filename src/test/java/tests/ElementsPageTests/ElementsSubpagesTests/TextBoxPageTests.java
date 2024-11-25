@@ -16,7 +16,6 @@ public class TextBoxPageTests extends BaseTests {
     public void initPageObjects() {
         textBoxPage = new TextBoxPage(driver);
         textBoxPage.navigateToRelativeUrl("/text-box");
-
     }
 
     @Test
