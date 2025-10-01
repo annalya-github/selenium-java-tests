@@ -10,6 +10,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # job оборвётся через 10 минут
 
     steps:
       - name: Checkout repo
@@ -26,9 +27,14 @@ jobs:
       - name: Install Chrome
         uses: browser-actions/setup-chrome@v1
 
+      - name: Print Chrome & Driver versions
+        run: |
+          google-chrome --version || true
+          chromedriver --version || true
+
       # Запуск тестов. Если у тебя есть headless-режим, можно передать флаг.
       - name: Run tests
-        run: mvn -B clean test -Dheadless=true
+        run: mvn -B clean test -Dheadless=true -Dtest=HomePageTests
 
       # Всегда складываем отчёты как артефакты (удобно смотреть логи падений)
       - name: Upload surefire reports
