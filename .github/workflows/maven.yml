@@ -10,6 +10,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # job оборвётся через 10 минут
 
     steps:
       - name: Checkout repo
@@ -25,6 +26,11 @@ jobs:
       # Если используешь Chrome + WebDriverManager, этого шага обычно достаточно:
       - name: Install Chrome
         uses: browser-actions/setup-chrome@v1
+
+      - name: Print Chrome & Driver versions
+        run: |
+          google-chrome --version || true
+          chromedriver --version || true
 
       # Запуск тестов. Если у тебя есть headless-режим, можно передать флаг.
       - name: Run tests

@@ -2,6 +2,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <groupId>org.example</groupId>
     <artifactId>myTestProject</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -9,13 +10,18 @@
     <url>http://maven.apache.org</url>
 
     <properties>
+        <!-- Кодировка и target/source -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
-        <allure.version>2.29.0</allure.version> <!-- Версию Allure можно изменить при необходимости -->
-        <aspectj.version>1.9.20.1</aspectj.version> <!-- Для поддержки аннотаций @Step и @Attachment -->
+
+        <!-- Версии -->
+        <allure.version>2.29.0</allure.version>
+        <aspectj.version>1.9.20.1</aspectj.version>
+        <selenium.version>4.25.0</selenium.version>
     </properties>
 
-    <!-- Управление зависимостями для Allure -->
+    <!-- Allure BOM -->
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -29,14 +35,14 @@
     </dependencyManagement>
 
     <dependencies>
-        <!-- Зависимость для Selenium -->
+        <!-- Selenium -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>4.17.0</version>
+            <version>${selenium.version}</version>
         </dependency>
 
-        <!-- Зависимость для TestNG -->
+        <!-- TestNG -->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
@@ -44,38 +50,38 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Зависимость для Allure TestNG -->
+        <!-- Allure TestNG (версии из BOM) -->
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-testng</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- Зависимость для AspectJ для поддержки аннотаций @Step и @Attachment -->
+        <!-- Общие утилиты Allure (версии из BOM) -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-java-commons</artifactId>
+        </dependency>
+
+        <!-- WebDriverManager (ВНИМАНИЕ: без scope, т.к. используется в main-коде) -->
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>5.9.2</version>
+        </dependency>
+
+        <!-- AspectJ для @Step/@Attachment -->
         <dependency>
             <groupId>org.aspectj</groupId>
             <artifactId>aspectjweaver</artifactId>
             <version>${aspectj.version}</version>
             <scope>runtime</scope>
         </dependency>
-
-        <!-- Опциональные зависимости Allure (можно добавить дополнительные плагины, если требуется) -->
-        <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-java-commons</artifactId>
-            <version>2.25.0</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>io.github.bonigarcia</groupId>
-            <artifactId>webdrivermanager</artifactId>
-            <version>5.8.0</version>
-        </dependency>
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Настройка плагина Maven Surefire -->
+            <!-- Surefire: TestNG, таймауты, вывод в консоль -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -84,13 +90,28 @@
                     <suiteXmlFiles>
                         <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
                     </suiteXmlFiles>
+
+                    <!-- Стабильность в CI -->
+                    <parallel>none</parallel>
+                    <forkedProcessTimeoutInSeconds>600</forkedProcessTimeoutInSeconds>
+                    <printSummary>true</printSummary>
+                    <trimStackTrace>false</trimStackTrace>
+
+                    <!-- Показывать System.out тестов в консоли (локально удобно) -->
+                    <redirectTestOutputToFile>false</redirectTestOutputToFile>
+                    <useFile>false</useFile>
+
+                    <!-- Allure -->
                     <systemPropertyVariables>
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                     </systemPropertyVariables>
-                    <testFailureIgnore>false</testFailureIgnore>
+
+                    <!-- AspectJ агент -->
                     <argLine>
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
                     </argLine>
+
+                    <testFailureIgnore>false</testFailureIgnore>
                 </configuration>
                 <dependencies>
                     <dependency>
@@ -106,7 +127,7 @@
                 </dependencies>
             </plugin>
 
-            <!-- Плагин для генерации Allure отчетов -->
+            <!-- Allure отчёты -->
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>
@@ -123,12 +144,10 @@
         </plugins>
     </build>
 
-    <!-- Добавление репозитория для плагинов -->
     <pluginRepositories>
         <pluginRepository>
             <id>allure-repo</id>
             <url>https://plugins.qameta.io/repository/maven-central/</url>
         </pluginRepository>
     </pluginRepositories>
-
 </project>
