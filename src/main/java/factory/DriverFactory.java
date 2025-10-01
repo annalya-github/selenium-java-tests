@@ -6,17 +6,18 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
 import java.util.Objects;
-import java.util.concurrent.TimeUnit;
 
 public class DriverFactory {
     private static DriverFactory driverFactoryInstance;
     private WebDriver driver;
 
-    // Закрытый конструктор для реализации Singleton-паттерна
     private DriverFactory() { }
 
-    // Метод для получения экземпляра DriverFactory (Singleton)
     public static void initializeDriverFactory() {
         if (Objects.isNull(driverFactoryInstance)) {
             driverFactoryInstance = new DriverFactory();
@@ -30,15 +31,36 @@ public class DriverFactory {
     @Step("Запуск WebDriver")
     public WebDriver getDriver() {
         if (Objects.isNull(driver)) {
-            WebDriverManager.chromedriver().setup();  // Настройка драйвера с использованием WebDriverManager
+            // Подтягиваем правильный chromedriver под окружение
+            WebDriverManager.chromedriver().setup();
 
             ChromeOptions options = new ChromeOptions();
-            // Удаляем headless-режим, чтобы тесты запускались с видимым окном
-//            options.addArguments("--headless=new");  // Или "--headless" для старой версии headless
+
+            // Headless по системному флагу (в CI передаём -Dheadless=true)
+            boolean headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+            if (headless) {
+                options.addArguments("--headless=new");
+                options.addArguments("--window-size=1920,1080");
+                options.addArguments("--disable-gpu");
+            }
+
+            // Важные флаги для CI/контейнеров
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--remote-allow-origins=*");
+
+            // Уникальный профиль, чтобы избежать "user data directory is already in use"
+            try {
+                Path tmpProfile = Files.createTempDirectory("chrome-user-data-");
+                options.addArguments("--user-data-dir=" + tmpProfile.toAbsolutePath());
+            } catch (IOException ignored) { }
 
             driver = new ChromeDriver(options);
-            driver.manage().window().maximize();  // Максимизация окна браузера
-            driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);  // Настройка таймаута
+
+            // В CI maximize не нужен (в headless задаём размер), но локально не мешает
+            try { driver.manage().window().maximize(); } catch (Exception ignored) {}
+
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         }
         return driver;
     }
@@ -46,7 +68,7 @@ public class DriverFactory {
     @Step("Закрытие WebDriver")
     public void removeDriver() {
         if (Objects.nonNull(driver)) {
-            driver.quit();
+            try { driver.quit(); } catch (Exception ignored) {}
             driver = null;
         }
     }
